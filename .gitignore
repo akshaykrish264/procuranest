@@ -1,0 +1,10 @@
+.DS_Store
+*.pyc
+*.egg-info
+*.swp
+__pycache__
+node_modules
+
+# React supplier portal build output (bench build regenerates it)
+procuranest/public/supplier
+procuranest/www/supplier.html

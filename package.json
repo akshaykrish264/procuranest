@@ -1,0 +1,16 @@
+{
+  "name": "procuranest",
+  "version": "1.0.0",
+  "description": "ProcuraNest: supplier portal with sealed bidding for ERPNext (portal pages only, Desk untouched)",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "postinstall": "(cd supplier && yarn install)",
+    "build": "(cd supplier && yarn build)",
+    "dev": "(cd supplier && yarn dev)"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

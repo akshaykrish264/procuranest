@@ -1,0 +1,30 @@
+{#- procuranest override of erpnext/templates/includes/transaction_row.html -#}
+{%- set is_rfq = doc.doctype == "Request for Quotation" -%}
+{%- set pill_color = doc.indicator_color or ("blue" if doc.docstatus == 1 else "gray") -%}
+<div class="web-list-item transaction-list-item pn-row{% if is_rfq %} pn-row--rfq{% endif %}">
+	<div class="pn-cell pn-cell--name" title="{{ doc.name | e }}">
+		<span class="list-item-name pn-ellipsis">{{ doc.name }}</span>
+	</div>
+	<div class="pn-cell pn-cell--date transaction-time"
+		title="{{ frappe.utils.format_datetime(doc.modified, 'medium') }}">
+		{{ frappe.utils.format_date(doc.modified, 'medium') }}
+	</div>
+	{% if not is_rfq %}
+	<div class="pn-cell pn-cell--status" title="{{ _(doc.status) | e }}">
+		<span class="pn-pill pn-pill--{{ pill_color | e }} list-item-status"><span class="pn-ellipsis">{{ _(doc.status) }}</span></span>
+	</div>
+	{% endif %}
+	<div class="pn-cell pn-cell--items items-preview" title="{{ doc.items_preview | e }}">
+		<span class="pn-ellipsis">{{ doc.items_preview | e }}</span>
+	</div>
+	{% if not is_rfq %}
+	<div class="pn-cell pn-cell--amount item-total">
+		{% if doc.is_rounded_total_disabled() and doc.get('grand_total') %}
+			{{ doc.get_formatted("grand_total") }}
+		{% elif doc.get('rounded_total') %}
+			{{ doc.get_formatted("rounded_total") }}
+		{% endif %}
+	</div>
+	{% endif %}
+	<a class="transaction-item-link" href="/{{ pathname | e }}/{{ doc.name | e }}">Link</a>
+</div>
